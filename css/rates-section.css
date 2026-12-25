@@ -1,38 +1,97 @@
-#cost-info-container {
-  margin-top: 20px;
-  padding: 0 16px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  font-size: 14px;
-  border-radius: var(--radius, 16px);
-  overflow: hidden;
-  background: #fff;
-  box-shadow: var(--shadow-card, 0 4px 20px rgba(0,0,0,0.08));
-}
-#cost-info-container span {
-  text-align: center;
-  border-top: 1px solid #eee;
-  padding: 10px 4px;
-}
-#cost-info-container span.left {
-  text-align: left;
-}
-#cost-info-container span.fw-bold {
-  background: var(--color-bg-soft, #f7f2f4);
-  color: var(--color-text, #2d2d2d);
+#rates-list {
+    display: grid;
+    gap: 14px;
+    margin-top: clamp(32px, 4vw, 56px);
 }
 
-.column-2-4 {
-  grid-column: 2/4;
-  display: flex;
-  flex-direction: column;
+#rates-list li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    align-items: baseline;
+    padding: 22px 24px;
+    border-radius: var(--radius);
+    background: var(--color-sky);
 }
 
-@media only screen and (min-width: 600px) {
-  #cost-info-container {
-    font-size: 25px;
-    line-height: 50px;
-  }
+#rates-list .price {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
 }
 
-/*# sourceMappingURL=rates-section.css.map */
+/* The display font has no ruble sign */
+.rub {
+    font-family: Arial, sans-serif;
+    font-size: .72em;
+    font-weight: 700;
+}
+
+#rates-list .price-eur {
+    grid-column: 2;
+    grid-row: 2;
+    color: var(--color-text-muted);
+    text-align: right;
+}
+
+#rates-list .discount {
+    grid-column: 1;
+    grid-row: 2;
+    color: var(--color-primary-dark);
+    font-weight: 700;
+}
+
+#rates-list .best {
+    background: var(--color-ink);
+    color: #fff;
+}
+
+#rates-list .best .price-eur {
+    color: var(--color-on-ink-muted);
+}
+
+#rates-list .best .discount {
+    color: var(--color-sky-deep);
+}
+
+.rates-action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: 36px;
+}
+
+.rates-action p {
+    color: var(--color-text-muted);
+}
+
+@media (min-width: 900px) {
+    #rates-list {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    #rates-list li {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-height: 260px;
+        padding: 28px;
+    }
+
+    #rates-list .price {
+        margin-top: 28px;
+        font-size: clamp(48px, 4.6vw, 64px);
+    }
+
+    #rates-list .price-eur {
+        text-align: left;
+    }
+
+    #rates-list .discount {
+        margin-top: auto;
+    }
+}

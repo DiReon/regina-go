@@ -7,6 +7,7 @@
 <meta name="googlebot" content="index,follow,snippet,archive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
+
 <title>App overview</title>
 <meta name="author" content="" />
 
@@ -14,32 +15,44 @@
 
 
 
-<meta name="description" content="">
+<meta name="description" content="Более 200 домашних тренировок от 20 до 60 минут: силовые, йога, стретчинг, осанка, тазовое дно. Персональный контроль тренера, лекции и рецепты.">
 <meta name="facebook-domain-verification" content="rf2hpldsh16ufybva3k3wyl21jg20o" />
 <meta name="generator" content="Hugo 0.154.3">
 
 
-<link href='https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;1,400;1,700&display=swap' rel='stylesheet' type='text/css'>
+<meta property="og:type" content="website">
+<meta property="og:title" content="App overview">
+<meta property="og:description" content="Более 200 домашних тренировок от 20 до 60 минут: силовые, йога, стретчинг, осанка, тазовое дно. Персональный контроль тренера, лекции и рецепты.">
+<meta property="og:image" content="https://www.regina-go.ru/img/hero-poster.jpg">
 
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap" rel="stylesheet">
 
-<link href="../../css/styles.css?1787732623" rel="stylesheet">
-<link rel="stylesheet" href="../../css/decorations.css"/>
-<link rel="stylesheet" href="../../css/section-common.css"/>
-<link rel="stylesheet" href="../../css/hero-section.css"/>
-<link rel="stylesheet" href="../../css/hero-container.css"/>
-<link rel="stylesheet" href="../../css/hero-image.css"/>
-<link rel="stylesheet" href="../../css/trial-training-btn.css"/>
-<link rel="stylesheet" href="../../css/trial-section.css"/>
-<link rel="stylesheet" href="../../css/rates-section.css"/>
-<link rel="stylesheet" href="../../css/benefits-section.css"/>
-<link rel="stylesheet" href="../../css/product-overview-section.css"/>
 
-<link rel="stylesheet" href="../../css/social-proof-section.css"/>
-<link rel="stylesheet" href="../../css/who-is-this-subscription-for-section.css"/>
-<link rel="stylesheet" href="../../css/faq-section.css"/>
-<link rel="stylesheet" href="../../css/footer.css"/>
+
+<link rel="stylesheet" href="../../css/styles.css?1798191653">
+
+<link rel="stylesheet" href="../../css/hero-section.css?1798191653">
+
+<link rel="stylesheet" href="../../css/trial-section.css?1798191653">
+
+<link rel="stylesheet" href="../../css/benefits-section.css?1798191653">
+
+<link rel="stylesheet" href="../../css/social-proof-section.css?1798191653">
+
+<link rel="stylesheet" href="../../css/product-overview-section.css?1798191653">
+
+<link rel="stylesheet" href="../../css/who-is-this-subscription-for-section.css?1798191653">
+
+<link rel="stylesheet" href="../../css/results-section.css?1798191653">
+
+<link rel="stylesheet" href="../../css/rates-section.css?1798191653">
+
+<link rel="stylesheet" href="../../css/faq-section.css?1798191653">
+
+<link rel="stylesheet" href="../../css/footer.css?1798191653">
 
 
 
@@ -119,9 +132,36 @@
     </ul>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js" integrity="sha384-fbbOQedDUMZZ5KreZpsbe1LCZPVmfTnH7ois6mU1QK+m14rQ1l2bGBq41eYeM/fS" crossorigin="anonymous"></script>
+<script>
+    (() => {
+        const video = document.querySelector('#hero-video');
+        const toggle = document.querySelector('#hero-video-toggle');
+        if (video && toggle) {
+            const sync = () => {
+                toggle.classList.toggle('paused', video.paused);
+                toggle.setAttribute('aria-label', video.paused ? 'Включить видео' : 'Остановить видео');
+            };
+            video.addEventListener('play', sync);
+            video.addEventListener('pause', sync);
+            toggle.addEventListener('click', () => video.paused ? video.play() : video.pause());
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                video.autoplay = false;
+                video.pause();
+            }
+            sync();
+        }
+
+        const gallery = document.querySelector('#results-gallery');
+        document.querySelectorAll('.results-controls button').forEach(button => {
+            button.addEventListener('click', () => {
+                const card = gallery.querySelector('li');
+                const step = card.offsetWidth + parseFloat(getComputedStyle(gallery).columnGap);
+                const count = Math.max(1, Math.floor(gallery.clientWidth / step) - 1);
+                gallery.scrollBy({left: button.dataset.direction * step * count});
+            });
+        });
+    })();
+</script>
 
 
 </body>

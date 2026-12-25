@@ -1,34 +1,27 @@
-#trial-section {
-  position: relative;
+#trial-list {
+    display: grid;
+    gap: 36px 28px;
+    margin-top: clamp(32px, 4vw, 56px);
 }
 
-.video-background {
-  position: relative;
-  margin-top: 20px;
-  z-index: 100;
-}
-.video-background iframe {
-  display: block;
-  width: 90%;
-  aspect-ratio: 16/9;
-  margin: auto;
-  border-radius: var(--radius, 16px);
-  box-shadow: var(--shadow-card, 0 4px 20px rgba(0,0,0,0.08));
+#trial-list iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    background: var(--color-ink);
 }
 
-.trial-page-decoration {
-  display: none;
+#trial-list h3 {
+    margin-top: 20px;
 }
 
-@media only screen and (min-width: 900px) {
-  .trial-page-decoration {
-    display: block;
-    position: absolute;
-  }
-  .trial-page-decoration.decoration-3 {
-    top: 800px;
-    right: 0;
-  }
+#trial-list p {
+    margin-top: 4px;
+    color: var(--color-text-muted);
 }
 
-/*# sourceMappingURL=trial-section.css.map */
+@media (min-width: 760px) {
+    #trial-list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
