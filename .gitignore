@@ -1,1 +1,4 @@
 /public/
+
+# Uncompressed source of static/video/*.mp4
+/hero.mp4

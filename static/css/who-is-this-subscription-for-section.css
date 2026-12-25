@@ -1,70 +1,62 @@
-#who-is-this-subscription-for-section .decoration {
-  position: absolute;
-  top: 0;
-  right: -50px;
-  opacity: 0.7;
-}
-#who-is-this-subscription-for-section .decoration img {
-  width: 100px;
-  height: 100px;
-}
-#who-is-this-subscription-for-section .section-text {
-  position: relative;
-  margin-top: 20px;
-  padding: 0.5rem 1rem;
-  font-weight: 300;
-  text-align: justify;
-}
-#who-is-this-subscription-for-section .section-text > li {
-  display: flex;
-  align-items: center;
-  margin-bottom: 1rem;
-}
-#who-is-this-subscription-for-section .section-text > li img {
-  width: 32px;
-}
-#who-is-this-subscription-for-section .section-text > li span {
-  margin-left: 8px;
-  font-weight: 400;
+.situations {
+    display: grid;
+    gap: 16px;
+    margin-top: clamp(32px, 4vw, 56px);
 }
 
-.sublist {
-  margin-top: -12px;
+.situations li {
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--color-sky);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: balance;
 }
-.sublist li {
-  margin-left: 44px;
-  font-size: 14px;
+
+.concerns {
+    display: grid;
+    gap: 44px;
+    margin-top: 48px;
 }
-.sublist li:before {
-  content: "-";
-  padding-right: 11px;
+
+.concerns ul {
+    margin-top: 14px;
+}
+
+.concerns li {
+    padding-block: 13px;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-text-muted);
 }
 
 .summary {
-  font-size: 16px;
-  padding: 1.25rem 1.5rem;
-  background: linear-gradient(135deg, #fff9db, #fff3b8);
-  color: var(--color-text, #2d2d2d);
-  border-radius: var(--radius, 16px);
-  margin: 16px 10px 0;
-  text-align: center;
-  line-height: 1.6;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px 36px;
+    margin-top: 48px;
 }
 
-@media screen and (min-width: 600px) {
-  #who-is-this-subscription-for-section {
-    overflow-x: visible !important;
-  }
-  #who-is-this-subscription-for-section .decoration img {
-    width: 200px;
-    height: 200px;
-  }
-  .sublist li {
-    font-size: 18px;
-  }
-  .summary {
-    font-size: 1.5rem;
-  }
+.summary p {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
 }
 
-/*# sourceMappingURL=who-is-this-subscription-for-section.css.map */
+@media (min-width: 900px) {
+    .situations {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+    }
+
+    .situations li {
+        padding: 32px;
+    }
+
+    .concerns {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 64px;
+        margin-top: 64px;
+    }
+}

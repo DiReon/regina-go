@@ -2,3 +2,7 @@ relativeURLs = true
 baseURL = 'https://www.regina-go.ru/'
 languageCode = 'ru-RU'
 title = 'Regina-Go'
+
+[params]
+homeTitle = 'Регина Горбачева: онлайн-тренировки с персональным контролем'
+defaultDescription = 'Более 200 домашних тренировок от 20 до 60 минут: силовые, йога, стретчинг, осанка, тазовое дно. Персональный контроль тренера, лекции и рецепты.'

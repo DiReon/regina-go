@@ -1,3 +1,30 @@
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js" integrity="sha384-fbbOQedDUMZZ5KreZpsbe1LCZPVmfTnH7ois6mU1QK+m14rQ1l2bGBq41eYeM/fS" crossorigin="anonymous"></script>
+<script>
+    (() => {
+        const video = document.querySelector('#hero-video');
+        const toggle = document.querySelector('#hero-video-toggle');
+        if (video && toggle) {
+            const sync = () => {
+                toggle.classList.toggle('paused', video.paused);
+                toggle.setAttribute('aria-label', video.paused ? 'Включить видео' : 'Остановить видео');
+            };
+            video.addEventListener('play', sync);
+            video.addEventListener('pause', sync);
+            toggle.addEventListener('click', () => video.paused ? video.play() : video.pause());
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                video.autoplay = false;
+                video.pause();
+            }
+            sync();
+        }
+
+        const gallery = document.querySelector('#results-gallery');
+        document.querySelectorAll('.results-controls button').forEach(button => {
+            button.addEventListener('click', () => {
+                const card = gallery.querySelector('li');
+                const step = card.offsetWidth + parseFloat(getComputedStyle(gallery).columnGap);
+                const count = Math.max(1, Math.floor(gallery.clientWidth / step) - 1);
+                gallery.scrollBy({left: button.dataset.direction * step * count});
+            });
+        });
+    })();
+</script>
